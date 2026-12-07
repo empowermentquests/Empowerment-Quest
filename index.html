@@ -1,43 +1,62 @@
-<!DOCTYPE html>
-<html>
+﻿<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>My First App</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100c1a">
+  <title>Empowerment Quest | The Greatermint</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
 </head>
-<body style="background-color: lime;">
-  <h1>My To-Do List</h1>
-  <input id="newTask" placeholder="Type a task...">
-  <button style="background-color: red;" onclick="addTask()">Add</button>
-  <ul id="list"></ul>
-
-  <script>
-    const SUPABASE_URL = 'https://afarxvuaoubhfrmdfxtx.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_dedeF-PulxqsQHlg_a0L_g_TZkIP2UT';
-    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    async function loadTasks() {
-      const { data, error } = await db.from('tasks').select('*').order('created_at');
-      if (error) { alert(error.message); return; }
-      const list = document.getElementById('list');
-      list.innerHTML = '';
-      for (const task of data) {
-        const li = document.createElement('li');
-        li.textContent = task.text;
-        list.appendChild(li);
-      }
-    }
-
-    async function addTask() {
-      const input = document.getElementById('newTask');
-      if (!input.value.trim()) return;
-      const { error } = await db.from('tasks').insert({ text: input.value.trim() });
-      if (error) { alert(error.message); return; }
-      input.value = '';
-      loadTasks();
-    }
-
-    loadTasks();
-  </script>
+<body>
+  <header class="masthead">
+    <span class="seal" aria-hidden="true">✺</span>
+    <div><h1>Empowerment Quest</h1><p>The Greatermint</p></div>
+    <button class="profile" data-view="My Quests">My Quests <span id="quest-count">0</span></button>
+  </header>
+  <div class="layout">
+    <nav aria-label="Dashboard">
+      <button data-view="Home">⌂ <span>Home</span></button>
+      <button data-view="Greatermint" aria-current="page">✺ <span>Greatermint</span></button>
+      <button data-view="Community Quests">✦ <span>Community Quests</span></button>
+      <button data-view="My Roles">♙ <span>My Roles</span></button>
+      <button data-view="My Quests">☷ <span>My Quests</span></button>
+      <button data-view="Our Community">♧ <span>Our Community</span></button>
+      <button data-view="Resources">▤ <span>Resources</span></button>
+      <button data-view="Impact">↗ <span>Impact</span></button>
+      <button data-view="Settings">⚙ <span>Settings</span></button>
+    </nav>
+    <main id="dashboard">
+      <div class="overview">
+        <section class="panel">
+          <h2>Collective Current Contributors</h2>
+          <p class="subtitle">People · Places · Stewardship · Belonging</p>
+          <div class="cards" id="contributors"></div>
+        </section>
+        <section class="guides" aria-label="Community guides">
+          <div class="guide-art" role="img" aria-label="Four community guides holding glowing symbols in a city of waterfalls"></div>
+          <div id="guides" class="guide-list"></div>
+        </section>
+        <section class="panel">
+          <h2>Community Quests</h2>
+          <p class="subtitle">Areas of contribution</p>
+          <div class="cards" id="quests"></div>
+        </section>
+      </div>
+      <section class="participate">
+        <h2>Ways to<br> participate</h2>
+        <div id="participation"></div>
+        <button class="primary" data-view="Community Quests">Explore Quests →</button>
+      </section>
+    </main>
+  </div>
+  <dialog id="details" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <h2 id="dialog-title"></h2>
+      <form method="dialog"><button aria-label="Close">×</button></form>
+    </div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <p class="toast" id="status" role="status"></p>
 </body>
 </html>

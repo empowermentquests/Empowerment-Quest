@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>My First App</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body style="background-color: lime;">
+  <h1>My To-Do List</h1>
+  <input id="newTask" placeholder="Type a task...">
+  <button style="background-color: red;" onclick="addTask()">Add</button>
+  <ul id="list"></ul>
+
+  <script>
+    const SUPABASE_URL = 'https://afarxvuaoubhfrmdfxtx.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_dedeF-PulxqsQHlg_a0L_g_TZkIP2UT';
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function loadTasks() {
+      const { data, error } = await db.from('tasks').select('*').order('created_at');
+      if (error) { alert(error.message); return; }
+      const list = document.getElementById('list');
+      list.innerHTML = '';
+      for (const task of data) {
+        const li = document.createElement('li');
+        li.textContent = task.text;
+        list.appendChild(li);
+      }
+    }
+
+    async function addTask() {
+      const input = document.getElementById('newTask');
+      if (!input.value.trim()) return;
+      const { error } = await db.from('tasks').insert({ text: input.value.trim() });
+      if (error) { alert(error.message); return; }
+      input.value = '';
+      loadTasks();
+    }
+
+    loadTasks();
+  </script>
+</body>
+</html>
