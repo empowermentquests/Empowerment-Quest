@@ -1,0 +1,18 @@
+.button {
+  border: 1px solid #b28b4c66;
+  border-radius: 30px;
+  padding: 10px 20px;
+  background: #100c08a8;
+  box-shadow: 0 2px 12px #0004;
+  color: #e7cfaa;
+  font: 11px var(--font-ui);
+  letter-spacing: 0.1em;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.button:hover {
+  background: #b38c492c;
+  border-color: #d8b474;
+}

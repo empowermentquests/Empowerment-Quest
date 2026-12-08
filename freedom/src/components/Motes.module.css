@@ -1,0 +1,43 @@
+.motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mote {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--color-glow);
+  box-shadow: 0 0 6px #e6ab56;
+  opacity: 0;
+  animation: float var(--duration) var(--delay) infinite ease-in-out;
+  /* Animate only transform/opacity: the GPU handles these without relayout. */
+  will-change: transform, opacity;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 15px);
+  }
+  40% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.2;
+    transform: translate(12px, -55px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mote {
+    animation: none;
+    opacity: 0.3;
+  }
+}

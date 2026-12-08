@@ -1,0 +1,67 @@
+/* Design tokens: change the palette here, every scene picks it up. */
+:root {
+  --color-bg: #100c08;
+  --color-text: #f5e5c8;
+  --color-muted: #a58d6d;
+  --color-faint: #796b56;
+  --color-label: #b59a71;
+  --color-accent: #c59a59;
+  --color-focus: #e5bc73;
+  --color-glow: #ffd694;
+
+  --font-story: Georgia, 'Times New Roman', serif;
+  --font-ui: system-ui, Arial, sans-serif;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  font-family: var(--font-story);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 45%, #68402138, transparent 65%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
